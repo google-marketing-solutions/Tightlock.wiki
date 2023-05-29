@@ -124,14 +124,7 @@ Tightlock uses JSON configs with the following structure:
       "type": "GA4MP",
       "payload_type": "firebase",
       "api_secret": "fake_api_secret",
-      "firebase_app_id": "fake_firebase_app_id",
-      "non_personalized_ads": false, # optional, defaults to false
-      "debug": false, # optional, defaults to false
-      "user_properties": { # optional
-        "customer_tier": {
-          "value": "enterprise" 
-        } 
-      }
+      "firebase_app_id": "fake_firebase_app_id"
     }   
   },
 
