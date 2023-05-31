@@ -4,6 +4,9 @@ Tightlock uses JSON configs with the following structure:
 
 ```json
 {
+  "label: "" # mandatory,
+  "value": {
+
   "external_connections": [], # ignored for now but mandatory
 
   "sources": {}, # sources map
@@ -12,9 +15,8 @@ Tightlock uses JSON configs with the following structure:
 
   "activations": [], # source+destination mapping list
 
-  "secrets": {}, # ignored for now but mandatory
-
-  "label: "" # mandatory
+  "secrets": {} # ignored for now but mandatory
+  }
 }
 ```
 
@@ -110,42 +112,43 @@ Tightlock uses JSON configs with the following structure:
 
 ```json
 {
-  "external_connections": [], 
-
-  "sources": {
-    "example_bigquery_table": {
-      "name": "Example BQ Table",
-      "type": "BIGQUERY",
-      "dataset": "bq_dataset_example_name",
-      "table": "bq_table_example_name"
-    }
-  },
-
-  "destinations": {
-    "example_ga4_app": {
-      "name": "Example GA4 App",
-      "type": "GA4MP",
-      "payload_type": "firebase",
-      "api_secret": "fake_api_secret",
-      "firebase_app_id": "fake_firebase_app_id"
-    }   
-  },
-
-  "activations": [
-    {
-      "name": "example_bq_to_ga4mp_app_event",
-      "source": {
-        "$ref": "#/sources/example_bigquery_table"
-      },
-      "destination": {
-        "$ref": "#/destinations/example_ga4_app"
-      },
-      "schedule": "weekly"
-    }
-  ], 
-
-  "secrets": {},
-
   "label": "Example BQ to GA4 App",
+  "value": {
+    "external_connections": [], 
+
+    "sources": {
+      "example_bigquery_table": {
+        "name": "Example BQ Table",
+        "type": "BIGQUERY",
+        "dataset": "bq_dataset_example_name",
+        "table": "bq_table_example_name"
+      }
+    },
+
+    "destinations": {
+      "example_ga4_app": {
+        "name": "Example GA4 App",
+        "type": "GA4MP",
+        "payload_type": "firebase",
+        "api_secret": "fake_api_secret",
+        "firebase_app_id": "fake_firebase_app_id"
+      }   
+    },
+
+    "activations": [
+      {
+        "name": "example_bq_to_ga4mp_app_event",
+        "source": {
+          "$ref": "#/sources/example_bigquery_table"
+        },
+        "destination": {
+          "$ref": "#/destinations/example_ga4_app"
+        },
+        "schedule": "weekly"
+      }
+    ], 
+
+    "secrets": {},
+  }
 }
 ```
