@@ -12,7 +12,9 @@ Tightlock uses JSON configs with the following structure:
 
   "activations": [], # source+destination mapping list
 
-  "secrets": {} # ignored for now but mandatory
+  "secrets": {}, # ignored for now but mandatory
+
+  "label: "" # mandatory
 }
 ```
 
@@ -142,6 +144,8 @@ Tightlock uses JSON configs with the following structure:
     }
   ], 
 
-  "secrets": {} 
+  "secrets": {},
+
+  "label": "Example BQ to GA4 App",
 }
 ```
