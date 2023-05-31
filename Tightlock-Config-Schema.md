@@ -5,17 +5,18 @@ Tightlock uses JSON configs with the following structure:
 ```json
 {
   "label: "" # mandatory,
+
   "value": {
 
-  "external_connections": [], # ignored for now but mandatory
+    "external_connections": [], # ignored for now but mandatory
 
-  "sources": {}, # sources map
+    "sources": {}, # sources map
 
-  "destinations": {}, # destinations map
+    "destinations": {}, # destinations map
 
-  "activations": [], # source+destination mapping list
+    "activations": [], # source+destination mapping list
 
-  "secrets": {} # ignored for now but mandatory
+    "secrets": {} # ignored for now but mandatory
   }
 }
 ```
