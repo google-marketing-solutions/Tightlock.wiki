@@ -116,7 +116,8 @@ Tightlock uses JSON configs with the following structure:
       "type": "BIGQUERY",
       "dataset": "bq_dataset_example_name",
       "table": "bq_table_example_name"
-    }   
+    }
+  },
 
   "destinations": {
     "example_ga4_app": {
