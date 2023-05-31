@@ -4,7 +4,7 @@ Tightlock uses JSON configs with the following structure:
 
 ```json
 {
-  "label: "" # mandatory,
+  "label": "",  # mandatory
 
   "value": {
 
@@ -145,7 +145,7 @@ Tightlock uses JSON configs with the following structure:
         "destination": {
           "$ref": "#/destinations/example_ga4_app"
         },
-        "schedule": "weekly"
+        "schedule": "@weekly"
       }
     ], 
 
