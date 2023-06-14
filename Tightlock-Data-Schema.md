@@ -27,7 +27,7 @@ More information on [GA4 Measurement Protocol Documentation](https://developers.
 
 ## Other fields
 
-All other fields will be considered event parameters. We only support the recommended parameters for each kind of event described below and documented [here](https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events). 
+All other fields will be considered event parameters. For now, we only support the recommended parameters for each kind of event described below and documented [here](https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events). 
 
 ```
   "achievement_id",
