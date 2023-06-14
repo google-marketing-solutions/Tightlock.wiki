@@ -10,6 +10,7 @@ More information on [GA4 Measurement Protocol Documentation](https://developers.
 | -------------------- | -------- | ----------- |
 | event_name           | true     | The name of the event being sent (one event per row) |
 | user_id              | false    | Optional GA4 unique identifier for a user|
+| timestamp_micros     | false    | Optional. A Unix timestamp (in microseconds) for the time to associate with the event. This should only be set to record events that happened in the past. This value can be overridden via user_property or event timestamps. Events can be backdated up to 3 calendar days based on the property's timezone.
 
 ## App-specific
 
@@ -23,4 +24,46 @@ More information on [GA4 Measurement Protocol Documentation](https://developers.
 | Column name  | Required | Description |
 | ------------ | -------- | ----------- |
 | client_id    | true     | A unique identifier for a client. |
+
+## Other fields
+
+All other fields will be considered event parameters. We only support the recommended parameters for each kind of event described below and documented [here](https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events). 
+
+```
+  "achievement_id",
+  "campaign",
+  "campaign_id",
+  "character",
+  "content",
+  "content_id",
+  "content_type",
+  "coupon",
+  "creative_name",
+  "creative_slot",
+  "currency",
+  "engagement_time_msec",
+  "group_id",
+  "item_id",
+  "item_list_id",
+  "item_list_name",
+  "item_name",
+  "items",
+  "level",
+  "medium",
+  "method",
+  "payment_type",
+  "promotion_id",
+  "promotion_name",
+  "score",
+  "search_term",
+  "shipping",
+  "shipping_tier",
+  "source",
+  "tax",
+  "term",
+  "transaction_id",
+  "value",
+  "virtual_currency_name",
+  "session_id"
+```
 
