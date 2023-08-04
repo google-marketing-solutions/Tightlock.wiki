@@ -74,7 +74,7 @@ class ProtocolSchema:
 
 #### Schema fields attributes
 
-| Attribute          | Required | Description | Example Usage
+| Attribute          | Required | Description | Example Usage |
 | -------------------| -------- | ----------- |
 | description        | yes      | Description of the field that shows up in the frontend | - |
 | default            | no       | Default value for optional fields | [ga4mp non_personalized_ads fields](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py#L367) |
