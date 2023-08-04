@@ -76,11 +76,11 @@ class ProtocolSchema:
 
 | Attribute          | Required | Description |
 | -------------------| -------- | ----------- |
-| description        | yes      | Description of the field that shows up in the frontend |
-| default            | no       | Default value for optional fields |
-| validation         | no       | [ECMAScript-compliant regex](https://cplusplus.com/reference/regex/ECMAScript/). Used to validate inputs in the frontend |
-| condition_field    | no |     | Field that should be used to control whether or not the current field should be shown. |
-| condition_target   | no |     | Target value of the `condition_field` for the current field to be shown. |
+| description        | yes      | Description of the field that shows up in the frontend 
+| default            | no       | Default value for optional fields 
+| validation         | no       | [ECMAScript-compliant regex](https://cplusplus.com/reference/regex/ECMAScript/). Used to validate inputs in the frontend 
+| condition_field    | no |     | Field that should be used to control whether or not the current field should be shown. 
+| condition_target   | no |     | Target value of the `condition_field` for the current field to be shown. 
 
 ### Validation
 
