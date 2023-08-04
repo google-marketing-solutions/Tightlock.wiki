@@ -38,6 +38,18 @@ When making changes to the underlying Postgres DB in the API context:
 ## Common elements
 
 ### Schemas
+```python
+  @staticmethod
+  def schema() -> Optional[ProtocolSchema]:
+    """Returns the required metadata for this source config.
+    
+    Returns:
+      An optional ProtocolSchema object that defines the 
+      required and optional metadata used by the implementation
+      of this protocol.
+    """
+    ...
+```
 
 #### ProtocolSchema
 
@@ -45,9 +57,101 @@ When making changes to the underlying Postgres DB in the API context:
 
 ### Validation
 
+```python
+  def validate(self) -> ValidationResult:
+    """Validates the provided config.
+    
+    Returns:
+      A ValidationResult for the provided config.
+    """
+    ...
+```
 #### ValidationResult
 
 ## Sources
 
+```python
+class SourceProto(Protocol):
+  """Common set of methods that must be implemented by all sources."""
+
+  def __init__(self, config: Dict[str, Any]):
+    """Init method for SourceProto.
+    
+    Args:
+      config: A dictionnary parsed from the connection config, containing
+      the metadata required for the the target source.
+    """
+    ...
+
+  def get_data(
+      self,
+      fields: Sequence[str],
+      offset: int,
+      limit: int,
+      reusable_credentials: Optional[Sequence[Mapping[str, Any]]],
+  ) -> List[Mapping[str, Any]]:
+    """Retrieves data from the target source.
+    
+    Args:
+      fields: A list of fields to be retrieved from the 
+        underlying source.
+      offset: The offset for the query.
+      limit: The maximum number of records to return.
+      reusable_credentials: An auxiliary list of reusable credentials
+        that may be shared by multiple sources.
+    Returns:
+      A list of field-value mappings retrieved from the target data source.
+    """
+    ...
+```
+
 ## Destinations
 
+```python
+class DestinationProto(Protocol):
+  """Common set of methods that must be implemented by all destinations."""
+
+  def __init__(self, config: Dict[str, Any]):
+    """Init method for DestinationProto.
+    
+    Args:
+      config: A dictionary parsed from the connection config, containing
+        the metadata required for the the target destination.
+    """
+    ...
+
+  def send_data(
+      self, input_data: List[Mapping[str, Any]], dry_run: bool
+  ) -> Optional[RunResult]:
+    """Sends data to the underlying destination API.
+    
+    Args:
+      input_data: A list of key-value mappings representing inputs for the
+        target destination. The mapping keys must be a subset of the list 
+        retrieved by calling the destinations "fields" method.
+      dry_run: A boolean indicating whether or not to actually send
+        the data to the destination or if it should only be validated
+        (when validation is available).
+
+    Returns:
+      An optional RunResult object, that can only be
+      None in the event of an unexpected error.
+    """
+    ...
+
+  def fields(self) -> Sequence[str]:
+    """Lists required fields for the destination input data.
+    
+    Returns:
+      A sequence of fields.
+    """
+    ...
+
+  def batch_size(self) -> int:
+    """Returns the required batch_size for the underlying destination API.
+
+    Returns:
+      An int representing the batch_size.
+    """
+    ...
+```
