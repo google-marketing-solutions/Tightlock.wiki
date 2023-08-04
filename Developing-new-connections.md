@@ -1,8 +1,18 @@
 # Developer workflow
 
-## Developer cheatsheet
+## Run Application
+`./run_tighlock.sh` - Initialization script.  When run for the first time, it will prompt the user for an API Key and store it in a local `.env` file along with other variables.
 
-`docker-compose up -d --build` - Initializes application detached and rebuilds containers
+For normal developer workflow, should be run without options both when running for the first time or subsequent usage.
+
+### Command Options
+- -e: Environment Flag. Controls which docker-compose command to use. Pass `-e prod` when deploying to GCP.
+
+- -i: Interactive flag. Pass `-i non-interactive` if there's no need for the interactive initialization prompt. Ignored when `.env` file already exists in the folder.
+
+- -k: API Key flag. Pass `k PROVIDED_API_KEY` if providing an API key in non-interactive mode. Ignored when `.env` file already exists in the folder.
+
+## Helpful troubleshooting commands
 
 `docker logs tightlock-api` - Shows API logs only
 
