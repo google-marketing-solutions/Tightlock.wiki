@@ -63,6 +63,15 @@ When making changes to the underlying Postgres DB in the API context:
 
 #### ProtocolSchema
 
+```python
+class ProtocolSchema:
+  """Class that defines the schema of a source or destination protocol."""
+
+  class_name: str
+  fields: Sequence[Tuple[str, type] | Tuple[str, type, field]]
+```
+
+
 #### Schema fields attributes
 
 ### Validation
@@ -77,6 +86,14 @@ When making changes to the underlying Postgres DB in the API context:
     ...
 ```
 #### ValidationResult
+
+```python
+class ValidationResult:
+  """Class for reporting of validation results."""
+
+  is_valid: bool
+  messages: Sequence[str]
+```
 
 ## Sources
 
