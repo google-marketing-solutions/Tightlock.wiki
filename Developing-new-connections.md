@@ -2,8 +2,7 @@
 
 ## Requirements
 
-docker-compose: Follow the [instructions](https://github.com/docker/compose#where-to-get-docker-compose) to install it.
-
+`docker-compose`: Follow the [instructions](https://github.com/docker/compose#where-to-get-docker-compose) to install it.
 
 ## Run Application
 `./run_tighlock.sh` - Initialization script.  When run for the first time, it will prompt the user for an API Key and store it in a local `.env` file along with other variables.
