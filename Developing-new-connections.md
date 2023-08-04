@@ -1,3 +1,7 @@
+# Developer workflow
+
+# Connections interface
+
 ## Common elements
 
 ### Schemas
@@ -13,3 +17,4 @@
 ## Sources
 
 ## Destinations
+
