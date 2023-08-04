@@ -41,7 +41,7 @@ When making changes to the underlying Postgres DB in the API context:
 ```python
   @staticmethod
   def schema() -> Optional[ProtocolSchema]:
-    """Returns the required metadata for this source config.
+    """Returns the required metadata for this source/destination config.
     
     Returns:
       An optional ProtocolSchema object that defines the 
