@@ -15,11 +15,15 @@ For normal developer workflow, should be run without options both when running f
 ## Helpful troubleshooting commands
 
 `docker-compose down -v` - Cleans up containers and removes all volumes (Exsting configs will be wiped).
+
 `docker ps` - Check which containers are running and inspect its names and ids.
+
 `docker logs ea5e7d0e277e` - Shows logs for container with the provided id.
+
 `docker exec -ti tightlock_tightlock-api_1 bash` - Runs an interactive bash in the API container (useful to run migrations or inspect logs.)
 
 When making changes to the underlying Postgres DB in the API context:
+
 - `alembic revision --autogenerate -m "Some message"` - Creates a new revision with the changes made to the data models
 - `alembic upgrade head` - Applies migrations to DB
 - `docker exec -ti tightlock_postgres_1 psql -U tightlock -W tightlock` - Runs Postgres REPL inside DB container (useful for inspecting tables)
