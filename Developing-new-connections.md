@@ -43,6 +43,57 @@ When making changes to the underlying Postgres DB in the API context:
 
 2. Test the implementation (both data flowing from source to destination and integration with the frontend).
 
+The following snippet is a minimal example of a configuration you can use for tests:
+
+```json
+  "value": {
+    "sources": {
+      "new_conn_source": {
+        "name": "new_conn_source",
+        "location": "new_conn_sample.csvh",
+        "type": "local_file"
+      }
+    },
+    "activations": [
+      {
+        "name": "new_conn_test",
+        "source": {
+          "$ref": "#/sources/new_conn_source"
+        },
+        "schedule": "",
+        "destination": {
+          "$ref": "#/destinations/new_conn_destination"
+        }
+      }
+    ],
+    "destinations": {
+      "new_conn_destination": {
+        "name": "new_conn_destination",
+        "type": "NEW_CONN",
+        "custom_field_1": "abc",
+        "custom_field_2": 42,
+        "custom_field_3": "",
+      },
+    },
+  },
+  "label": "Test Config 1"
+}
+```
+
+You can save this configuration in a JSON file and submit it through the Tightlock API as follows:
+
+```bash
+curl -H "Content-Type: application/json" -X POST -H 'X-Api-Key: {EXAMPLE_API_KEY}'  localhost:8081/api/v1/configs -d @example.json
+```
+
+Note that the label of the config is an unique constraint and needs to be updated for each new config submission.
+
+Also note that you have the flexibility to define:
+
+- `Config Schema`: The fields that are fixed for each implementation of your new source or destination. - "custom_field_[123]" that appears on the example can be changed to any key and there is no limit on the amount of custom fields you can add. See [GA4 Config Schema](https://github.com/google-marketing-solutions/Tightlock/wiki/Tightlock-Config-Schema#ga4mp) for reference.
+
+- `Data Schema`: This applies only for new destinations and is defined as the schema of the "tables" that are required for the destination. Data that goes here can change on "event" level (for instance, in GA4 each row of the table can contain a different client_id, so I can use only one GA4MP destination connection to send data to multiple client_ids).
+
 3. Write [Config](https://github.com/google-marketing-solutions/Tightlock/wiki/Tightlock-Config-Schema) and [Data](https://github.com/google-marketing-solutions/Tightlock/wiki/Tightlock-Data-Schema) schema documentation in the Wiki. (Data Schema is required for Destinations only).
 
 ## Common elements
