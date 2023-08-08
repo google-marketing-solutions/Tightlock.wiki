@@ -89,6 +89,12 @@ curl -H "Content-Type: application/json" -X POST -H 'X-Api-Key: {EXAMPLE_API_KEY
 
 Note that the label of the config is an unique constraint and needs to be updated for each new config submission.
 
+To verify the current config being used by Tightlock, you can call the `getLatest` endpoint like the following:
+
+```bash
+curl -H "Content-Type: application/json" -H 'X-Api-Key: {EXAMPLE_API_KEY}' localhost:8081/api/v1/configs:getLatest                      
+```
+
 Also note that you have the flexibility to define:
 
 - `Config Schema`: The fields that are fixed for each implementation of your new source or destination. - "custom_field_[123]" that appears on the example can be changed to any key and there is no limit on the amount of custom fields you can add. See [GA4 Config Schema](https://github.com/google-marketing-solutions/Tightlock/wiki/Tightlock-Config-Schema#ga4mp) for reference.
