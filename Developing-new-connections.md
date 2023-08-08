@@ -144,7 +144,7 @@ Each type is rendered as a different element in the 1PD Scheduler FE, following 
 | bool           | \<select\>        | Built-in type |
 | RawJSON        | <textarea>      | [utils.SchemaUtils.raw_json_type()](https://github.com/google-marketing-solutions/Tightlock/blob/cfa0a16f4d38e14bfb6448aa62cb998e8ab61a59/dags/utils.py#L69)  |
 | KeyValue       | Form Array Input| [utils.SchemaUtils.key_value_type()](https://github.com/google-marketing-solutions/Tightlock/blob/cfa0a16f4d38e14bfb6448aa62cb998e8ab61a59/dags/utils.py#L77) |
-| Enum           | \<select\>        | enum.Enum("CustomEnumType", ["Option1", "Option2"]) |
+| Enum           | \<select\>        | enum.Enum("CustomEnumType", {"OPTION1": "option1", "OPTION2": "option2"}) |
 
 ### Validation
 
