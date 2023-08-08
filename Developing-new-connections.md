@@ -129,7 +129,7 @@ class ProtocolSchema:
 | Attribute          | Required | Description | Example Usage |
 | -------------------| -------- | ----------- | ------------- |
 | description        | yes      | Description of the field that shows up in the frontend | - |
-| type               | yes      | Attribute type. Available options [described below](#available-attribute-types) | - |
+| type               | yes      | Attribute type. Available options [described below](#available-attribute-types) | [GA4 enum](https://github.com/google-marketing-solutions/Tightlock/blob/cfa0a16f4d38e14bfb6448aa62cb998e8ab61a59/dags/destinations/ga4mp.py#L370) or [BigQuery RawJSON](https://github.com/google-marketing-solutions/Tightlock/blob/cfa0a16f4d38e14bfb6448aa62cb998e8ab61a59/dags/sources/bigquery.py#L88) |
 | default            | no       | Default value for optional fields | [ga4mp non_personalized_ads fields](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py#L367) |
 | validation         | no       | [ECMAScript-compliant regex](https://cplusplus.com/reference/regex/ECMAScript/). Used to validate inputs in the frontend | [bigquery dataset field](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/sources/bigquery.py#L82)  |
 | condition_field    | no       | Field that should be used to control whether or not the current field should be shown. | [measurement_id and firebased_app_id exclusive fields in ga4mp](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py#L357) |
