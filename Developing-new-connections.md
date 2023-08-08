@@ -93,7 +93,7 @@ Also note that you have the flexibility to define:
 
 - `Config Schema`: The fields that are fixed for each implementation of your new source or destination. - "custom_field_[123]" that appears on the example can be changed to any key and there is no limit on the amount of custom fields you can add. See [GA4 Config Schema](https://github.com/google-marketing-solutions/Tightlock/wiki/Tightlock-Config-Schema#ga4mp) for reference.
 
-- `Data Schema`: This applies only for new destinations and is defined as the schema of the "tables" that are required for the destination. Data that goes here can change on "event" level (for instance, in GA4 each row of the table can contain a different client_id, so I can use only one GA4MP destination connection to send data to multiple client_ids).
+- `Data Schema`: This applies only for new destinations and is defined as the schema of the "tables" that are required for the destination. Data that goes here can change on "event" level (for instance, in GA4 each row of the table can contain a different client_id, so one can use only one GA4MP destination connection to send data to multiple client_ids).
 
 3. Write [Config](https://github.com/google-marketing-solutions/Tightlock/wiki/Tightlock-Config-Schema) and [Data](https://github.com/google-marketing-solutions/Tightlock/wiki/Tightlock-Data-Schema) schema documentation in the Wiki. (Data Schema is required for Destinations only).
 
