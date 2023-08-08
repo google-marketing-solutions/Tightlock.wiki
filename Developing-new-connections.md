@@ -46,6 +46,7 @@ When making changes to the underlying Postgres DB in the API context:
 The following snippet is a minimal example of a configuration you can use for tests:
 
 ```json
+{
   "value": {
     "sources": {
       "new_conn_source": {
@@ -128,10 +129,13 @@ class ProtocolSchema:
 | Attribute          | Required | Description | Example Usage |
 | -------------------| -------- | ----------- | ------------- |
 | description        | yes      | Description of the field that shows up in the frontend | - |
+| type               | yes      | Attribute type. Available options [described below](#available-attribute-types) | - |
 | default            | no       | Default value for optional fields | [ga4mp non_personalized_ads fields](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py#L367) |
 | validation         | no       | [ECMAScript-compliant regex](https://cplusplus.com/reference/regex/ECMAScript/). Used to validate inputs in the frontend | [bigquery dataset field](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/sources/bigquery.py#L82)  |
 | condition_field    | no       | Field that should be used to control whether or not the current field should be shown. | [measurement_id and firebased_app_id exclusive fields in ga4mp](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py#L357) |
 | condition_target   | no       | Target value of the `condition_field` for the current field to be shown. |  [measurement_id and firebased_app_id exclusive fields in ga4mp](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py#L357) |
+
+#### Available attribute types
 
 ### Validation
 
