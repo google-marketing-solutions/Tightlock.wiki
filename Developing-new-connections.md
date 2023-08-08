@@ -136,6 +136,15 @@ class ProtocolSchema:
 | condition_target   | no       | Target value of the `condition_field` for the current field to be shown. |  [measurement_id and firebased_app_id exclusive fields in ga4mp](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py#L357) |
 
 #### Available attribute types
+Each type is rendered as a different element in the 1PD Scheduler FE, following the mapping below:
+
+| Attribute Type | HTML Element    | How to use it |
+| ---------------| -----------     | ------------- |
+| str,int,float  | <input>         | Built-in type | 
+| bool           | <select>        | Built-in type |
+| RawJSON        | <textarea>      | [utils.SchemaUtils.raw_json_type()](https://github.com/google-marketing-solutions/Tightlock/blob/cfa0a16f4d38e14bfb6448aa62cb998e8ab61a59/dags/utils.py#L69)  |
+| KeyValue       | Form Array Input| [utils.SchemaUtils.key_value_type()](https://github.com/google-marketing-solutions/Tightlock/blob/cfa0a16f4d38e14bfb6448aa62cb998e8ab61a59/dags/utils.py#L77) |
+| Enum           | <select>        | enum.Enum("CustomEnumType", ["Option1", "Option2"]) |
 
 ### Validation
 
