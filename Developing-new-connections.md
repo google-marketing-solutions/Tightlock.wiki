@@ -16,7 +16,7 @@ For normal developer workflow, should be run without options both when running f
 
 - -k: API Key flag. Pass `k PROVIDED_API_KEY` if providing an API key in non-interactive mode. Ignored when `.env` file already exists in the folder.
 
-## Helpful troubleshooting commands
+## Troubleshooting commands
 
 `docker-compose down -v` - Cleans up containers and removes all volumes (Exsting configs will be wiped).
 
@@ -32,6 +32,10 @@ When making changes to the underlying Postgres DB in the API context:
 - `alembic upgrade head` - Applies migrations to DB
 - `docker exec -ti tightlock_postgres_1 psql -U tightlock -W tightlock` - Runs Postgres REPL inside DB container (useful for inspecting tables)
 
+## Dev debugging URLs
+
+- `localhost:8080`: Airflow Webserver UI (user `airflow` and pwd `airflow` in dev) - for troubleshooting connections (triggering, logs etc)
+- `localhost:8047`: Drill web UI - for troubleshooting queries to `local_files` source
 
 # Connections development
 
@@ -89,10 +93,16 @@ curl -H "Content-Type: application/json" -X POST -H 'X-Api-Key: {EXAMPLE_API_KEY
 
 Note that the label of the config is an unique constraint and needs to be updated for each new config submission.
 
-To verify the current config being used by Tightlock, you can call the `getLatest` endpoint like the following:
+To verify the current config being used by Tightlock, you can call the `getLatest` endpoint:
 
 ```bash
 curl -H "Content-Type: application/json" -H 'X-Api-Key: {EXAMPLE_API_KEY}' localhost:8081/api/v1/configs:getLatest                      
+```
+
+Once the connection is saved, you can trigger it via the `trigger` endpoint as follows. The `dry_run` argument is optional:
+
+```bash
+curl -X POST -H 'X-API-Key: {EXAMPLE_API_KEY}' -H 'Content-Type: application/json' -d '{"dry_run": 1}' -o - -i http://localhost:8081/api/v1/activations/new_conn_test:trigger
 ```
 
 Also note that you have the flexibility to define:
