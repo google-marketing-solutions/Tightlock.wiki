@@ -43,7 +43,7 @@ When making changes to the underlying Postgres DB in the API context:
 
 1. Write a implementation of the relevant protocol for the connection ([destination_proto](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/protocols/destination_proto.py) if destination, [source_proto](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/protocols/source_proto.py) if source). Put the implementation under the `dag/[sources/destinations]` folder and choose a relevant name for your file. The implementation must be a class named `Source` or `Destination` inside this file (See [bigquery](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/sources/bigquery.py) source or [ga4mp](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py) destination as examples).
 
-> Note: You can skip implementing the `schema` and `validate` methods in order to test the data flowing from source to destination in the backend. These methods must be implemented for integration with the [1PD Scheduler Frontend](https://1pd-scheduler.dev).
+> Note: You can skip implementing the `schema` and `validate` methods while validating the data flow from source to destination in the backend. These methods must be implemented for integration with the [1PD Scheduler Frontend](https://1pd-scheduler.dev).
 
 2. Test the implementation (both data flowing from source to destination and integration with the frontend).
 
