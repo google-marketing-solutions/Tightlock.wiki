@@ -77,9 +77,9 @@ The following snippet is a minimal example of a configuration you can use for te
         "type": "NEW_CONN",
         "custom_field_1": "abc",
         "custom_field_2": 42,
-        "custom_field_3": "",
-      },
-    },
+        "custom_field_3": ""
+      }
+    }
   },
   "label": "Test Config 1"
 }
