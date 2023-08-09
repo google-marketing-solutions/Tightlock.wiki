@@ -276,7 +276,11 @@ class DestinationProto(Protocol):
 ## Design principles
 
 - Prefer [composition over inheritance](https://en.wikipedia.org/wiki/Composition_over_inheritance). 
-Example: For code reusability, use [Mixins](https://en.wikipedia.org/wiki/Mixin): [local_file](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/sources/local_file.py) class uses a [DrillMixin](https://github.com/google-marketing-solutions/Tightlock/blob/cfa0a16f4d38e14bfb6448aa62cb998e8ab61a59/dags/utils.py#L103) that provides utility Drill functions that are already implemented (instead of inheriting from an abstract "DrillSource" class).
+Example: 
+
+For code reusability, use [Mixins](https://en.wikipedia.org/wiki/Mixin). 
+
+[local_file](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/sources/local_file.py) class uses a [DrillMixin](https://github.com/google-marketing-solutions/Tightlock/blob/cfa0a16f4d38e14bfb6448aa62cb998e8ab61a59/dags/utils.py#L103) that provides utility Drill functions that are already implemented (instead of inheriting from an abstract "DrillSource" class).
 
 - Keep it Simple - Avoid complexity and premature optimization. Favor code that is explicit, short and straight to the point. If some refinement is needed in the future, we can always refactor.
 
