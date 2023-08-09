@@ -105,7 +105,9 @@ Once the connection is saved, you can trigger it via the `trigger` endpoint as f
 curl -X POST -H 'X-API-Key: {EXAMPLE_API_KEY}' -H 'Content-Type: application/json' -d '{"dry_run": 1}' -o - -i http://localhost:8081/api/v1/activations/new_conn_test:trigger
 ```
 
-Also note that you have the flexibility to define:
+Make sure that you have created a file containing sample data and have saved it to `sample_data/new_conn_sample.csvh` with the proper data schema.
+
+Follow the guidelines below to define where each connection data/metadata should be retrieved from:
 
 - `Config Schema`: The fields that are fixed for each implementation of your new source or destination. - "custom_field_[123]" that appears on the example can be changed to any key and there is no limit on the amount of custom fields you can add. See [GA4 Config Schema](https://github.com/google-marketing-solutions/Tightlock/wiki/Tightlock-Config-Schema#ga4mp) for reference.
 
