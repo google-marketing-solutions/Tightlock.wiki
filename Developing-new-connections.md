@@ -141,6 +141,10 @@ class ProtocolSchema:
   fields: Sequence[Tuple[str, type] | Tuple[str, type, field]]
 ```
 
+#### Schema reserved fields
+
+For now, the only reserved field is `name`, which is added to all schemas automatically ([code](https://github.com/google-marketing-solutions/Tightlock/blob/5420ce3efc3267ae689bd6a9f8fe09ab938a1000/dags/schemas.py#L29) for reference).
+
 
 #### Schema fields attributes
 
@@ -152,6 +156,7 @@ class ProtocolSchema:
 | validation         | no       | [ECMAScript-compliant regex](https://cplusplus.com/reference/regex/ECMAScript/). Used to validate inputs in the frontend | [bigquery dataset field](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/sources/bigquery.py#L82)  |
 | condition_field    | no       | Field that should be used to control whether or not the current field should be shown. | [measurement_id and firebased_app_id exclusive fields in ga4mp](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py#L357) |
 | condition_target   | no       | Target value of the `condition_field` for the current field to be shown. |  [measurement_id and firebased_app_id exclusive fields in ga4mp](https://github.com/google-marketing-solutions/Tightlock/blob/main/dags/destinations/ga4mp.py#L357) |
+| immutable          | no       | Indicates whether this field should be editable or not. |  [Automatically generated "name" attribute.](https://github.com/google-marketing-solutions/Tightlock/blob/5420ce3efc3267ae689bd6a9f8fe09ab938a1000/dags/schemas.py#L29) |
 
 #### Available attribute types
 Each type is rendered as a different element in the 1PD Scheduler FE, following the mapping below:
