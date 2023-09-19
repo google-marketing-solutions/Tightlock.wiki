@@ -54,7 +54,6 @@ The following snippet is a minimal example of a configuration you can use for te
   "value": {
     "sources": {
       "new_conn_source": {
-        "name": "new_conn_source",
         "location": "new_conn_sample.csvh",
         "type": "local_file"
       }
@@ -73,7 +72,6 @@ The following snippet is a minimal example of a configuration you can use for te
     ],
     "destinations": {
       "new_conn_destination": {
-        "name": "new_conn_destination",
         "type": "NEW_CONN",
         "custom_field_1": "abc",
         "custom_field_2": 42,
