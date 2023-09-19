@@ -5,7 +5,7 @@
 `docker-compose`: Follow the [instructions](https://github.com/docker/compose#where-to-get-docker-compose) to install it.
 
 ## Run Application
-`./run_tighlock.sh` - Initialization script.  When run for the first time, it will prompt the user for an API Key and store it in a local `.env` file along with other variables.
+`./run_tightlock.sh` - Initialization script.  When run for the first time, it will prompt the user for an API Key and store it in a local `.env` file along with other variables.
 
 For normal developer workflow, should be run without options both when running for the first time or subsequent usage.
 
