@@ -37,6 +37,16 @@ When making changes to the underlying Postgres DB in the API context:
 - `localhost:8080`: Airflow Webserver UI (user `airflow` and pwd `airflow` in dev) - for troubleshooting connections (triggering, logs etc)
 - `localhost:8047`: Drill web UI - for troubleshooting queries to `local_files` source
 
+## Common initialization errors
+
+If you see an error related to "password authentication", it is probably a problem with Postgres initialization script. You can run the following commands in order to fix it and restart Tightlock:
+
+```
+chmod 755 postgres_init.sh
+docker-compose down -v 
+run_tightlock.sh
+```
+
 # Connections development
 
 ## Basic steps for developing a new connection
