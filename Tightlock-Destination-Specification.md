@@ -86,3 +86,34 @@ All other fields will be considered event parameters. For now, we only support t
   "session_id"
 ```
 
+# Google Ads OCI
+
+## Config
+
+| Name | Type | Description |
+|---|---|---|
+| client_id | str | An OAuth2.0 Web Client ID. |
+| client_secret | str | An OAuth2.0 Web Client Secret. |
+| developer_token | str | A Google Ads Developer Token. |
+| login_customer_id | str | A Google Ads Login Customer ID (without hyphens). |
+| refresh_token | str | A Google Ads API refresh token. |
+
+## Data Schema
+
+
+More information on [Google Ads OCI Documentation](https://developers.google.com/google-ads/api/docs/conversions/upload-clicks)
+
+### Common columns
+
+| Column name          | Required | Description |
+| -------------------- | -------- | ----------- |
+| customer_id                      | true     | Identifies the Google Ads account of your upload. Set this to the [Google Ads conversion customer](https://developers.google.com/google-ads/api/docs/conversions/overview#conversion_tracking_setup) of the account that is the source of the clicks. |
+| conversion_action_id             | true     | Resource name of the conversion action associated with this conversion. |
+| conversion_date_time             | true     | The date time at which the conversion occurred. Must be after the click time. The timezone must be specified. The format is "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00". |
+| conversion_value                 | true     | The value of the conversion for the advertiser. |
+| gclid                            | true     | The Google click ID (gclid) associated with this conversion. |
+| gbraid                           | true     | The click identifier for clicks associated with app conversions and originating from iOS devices starting with iOS14. |
+| wbraid                           | true     | The click identifier for clicks associated with web conversions and originating from iOS devices starting with iOS14. |
+| currency_code                    | true     | Currency associated with the conversion value. This is the ISO 4217 3-character currency code. For example: USD, EUR. |
+| conversion_custom_variable_id    | true     | Resource name of the custom variable associated with this conversion. |
+| conversion_custom_variable_value | true     | The value string of this custom variable. The value of the custom variable should not contain private customer data, such as email addresses or phone numbers. |
