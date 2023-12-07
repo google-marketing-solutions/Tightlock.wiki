@@ -4,6 +4,50 @@ Destinations are composed of two different sets of specifications:
 
 * **Data schema**: This is the actual data that is sent through the destination. Each row can have a different value of each one of these columns. Example datasets using corresponding schema can be found at the [sample_data folder](https://github.com/google-marketing-solutions/Tightlock/tree/main/sample_data)
 
+# CM360 OCI
+
+## Config
+
+| Name | Type | Description |
+|---|---|---|
+| profile_id | str | A Campaign Manager Profile ID. |
+| encryptionEntityType | str | The encryption entity type. |
+| encryptionEntityId | str | The encryption entity ID. |
+| encryptionSource | str | Whether the encrypted cookie was received from ad serving or from Data Transfer. |
+| kind | str | Identifies what kind of resource this is. |
+| access_token | str | A Campaign Manager 360 access token. |
+| refresh_token | str | A Campaign Manager 360 API refresh token. |
+| token_uri | str | A Campaign Manager 360 API token uri. |
+| client_id | str | An OAuth2.0 Web Client ID. |
+| client_secret | str | An OAuth2.0 Web Client Secret. |
+
+## Data Schema
+
+| :memo:        | TODO  |
+|---------------|:------|
+
+# DV360 Customer Match
+
+## Config
+
+| Name | Type | Description |
+|---|---|---|
+| advertiser_id | str | A DV360 Advertiser ID. |
+| audience_name | str | The display name of the audience list. |
+| payload_type | Enum["Contact_Info", "Device_Id"] | DV360 Customer Match Payload Type |
+| app_id | str | An app Id that matches with the type of the mobileDeviceIds being uploaded. |
+| membership_duration_days | int | The duration in days that an entry remains in the audience after the qualifying event. |
+| access_token | str | An OAuth2.0 access token. |
+| refresh_token | str | An Oauth2.0 refresh token. |
+| client_id | str | An OAuth2.0 Web Client ID. |
+| client_secret | str | An OAuth2.0 Web Client Secret. |
+
+## Data Schema
+
+| :memo:        | TODO  |
+|---------------|:------|
+
+
 # GA4MP
 
 ## Config
@@ -86,6 +130,74 @@ All other fields will be considered event parameters. For now, we only support t
   "session_id"
 ```
 
+# Google Ads Customer Match
+
+## Config
+
+| Name | Type | Description |
+|---|---|---|
+| client_id | str | An OAuth2.0 Web Client ID. |
+| client_secret | str | An OAuth2.0 Web Client Secret. |
+| developer_token | str | A Google Ads Developer Token. |
+| login_customer_id | str | A Google Ads Login Customer ID (without hyphens). |
+| refresh_token | str | A Google Ads API refresh token. |
+
+## Data Schema
+
+| :memo:        | TODO  |
+|---------------|:------|
+
+# Google Ads EC for Leads
+
+## Config
+
+| Name | Type | Description |
+|---|---|---|
+| client_id | str | An OAuth2.0 Web Client ID. |
+| client_secret | str | An OAuth2.0 Web Client Secret. |
+| developer_token | str | A Google Ads Developer Token. |
+| login_customer_id | str | A Google Ads Login Customer ID (without hyphens). |
+| refresh_token | str | A Google Ads API refresh token. |
+
+## Data Schema
+
+| :memo:        | TODO  |
+|---------------|:------|
+
+# Google Ads EC for Web
+
+## Config
+
+| Name | Type | Description |
+|---|---|---|
+| client_id | str | An OAuth2.0 Web Client ID. |
+| client_secret | str | An OAuth2.0 Web Client Secret. |
+| developer_token | str | A Google Ads Developer Token. |
+| login_customer_id | str | A Google Ads Login Customer ID (without hyphens). |
+| refresh_token | str | A Google Ads API refresh token. |
+
+## Data Schema
+
+| :memo:        | TODO  |
+|---------------|:------|
+
+# Google Ads Conversion Adjustments
+
+## Config
+
+| Name | Type | Description |
+|---|---|---|
+| client_id | str | An OAuth2.0 Web Client ID. |
+| client_secret | str | An OAuth2.0 Web Client Secret. |
+| developer_token | str | A Google Ads Developer Token. |
+| login_customer_id | str | A Google Ads Login Customer ID (without hyphens). |
+| refresh_token | str | A Google Ads API refresh token. |
+
+## Data Schema
+
+| :memo:        | TODO  |
+|---------------|:------|
+
 # Google Ads OCI
 
 ## Config
@@ -119,3 +231,5 @@ More information on [Google Ads OCI Documentation](https://developers.google.com
 | conversion_custom_variable_value | false     | The value string of this custom variable. The value of the custom variable should not contain private customer data, such as email addresses or phone numbers. |
 
 * *: At least one of `gclid, gbraid or wbraid` must be provided per row.
+
+
