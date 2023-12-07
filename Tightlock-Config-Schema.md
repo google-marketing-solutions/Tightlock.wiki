@@ -1,6 +1,6 @@
 # Tightlock Data Schemas
 
-Tightlock uses JSON configs with the following structure:
+Tightlock uses JSON configs with the following structure. These configs can be written directly in the JSON format or will be generated when using the Tightlock backend through the [1PD Scheduler](https://1pd-scheduler.dev) frontend.
 
 ```json
 {
@@ -21,7 +21,7 @@ Tightlock uses JSON configs with the following structure:
 }
 ```
 
-## Available source types
+## Example source types
 
 ### Local File
 
@@ -57,10 +57,10 @@ Tightlock uses JSON configs with the following structure:
 }
 ```
 
-## Destinations types
+## Example Destinations types
 
 ### GA4MP 
-#### App (e.g. firebase)
+#### App (firebase)
 ```json
 {
 ...
@@ -84,7 +84,7 @@ Tightlock uses JSON configs with the following structure:
 }
 ```
 
-#### Web (e.g. gtag)
+#### Web (gtag)
 ```json
 {
 ...
