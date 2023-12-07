@@ -1,10 +1,17 @@
-These schemas refer to the actual data being sent to the APIs, stored in your data source of choice.
+Destinations are composed of two different sets of specifications: 
+
+* Metadata (or configuration): Provided as a JSON config (or through the Destination creation wizard at [1PD Scheduler](https://1pd-scheduler.dev). This set of fields consists of authentication, scope and description information that are used for all data sent through the destination at hand.
+
+* Data schema: This is the actual data that is sent through the destination. Each row can have a different value of each one of these columns.
 
 # GA4MP
 
+
+## Data Schema
+
 More information on [GA4 Measurement Protocol Documentation](https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=gtag)
 
-## Common columns
+### Common columns
 
 | Column name          | Required | Description |
 | -------------------- | -------- | ----------- |
@@ -12,20 +19,20 @@ More information on [GA4 Measurement Protocol Documentation](https://developers.
 | user_id              | false    | Optional GA4 unique identifier for a user|
 | timestamp_micros     | false    | Optional. A Unix timestamp (in microseconds) for the time to associate with the event. This should only be set to record events that happened in the past. This value can be overridden via user_property or event timestamps. Events can be backdated up to 3 calendar days based on the property's timezone.
 
-## App-specific
+### App-specific
 
 | Column name     | Required | Description |
 | --------------- | -------- | ----------- |
 | app_instance_id | true     | A unique identifier for a Firebase app instance. |
 
 
-## Web-specific
+### Web-specific
 
 | Column name  | Required | Description |
 | ------------ | -------- | ----------- |
 | client_id    | true     | A unique identifier for a client. |
 
-## Other fields
+### Other fields
 
 All other fields will be considered event parameters. For now, we only support the recommended parameters for each kind of event described below and documented [here](https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events). 
 
