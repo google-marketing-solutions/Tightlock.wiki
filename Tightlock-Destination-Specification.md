@@ -103,7 +103,7 @@ All other fields will be considered event parameters. For now, we only support t
 
 More information on [Google Ads OCI Documentation](https://developers.google.com/google-ads/api/docs/conversions/upload-clicks)
 
-### Common columns
+### Columns
 
 | Column name          | Required | Description |
 | -------------------- | -------- | ----------- |
