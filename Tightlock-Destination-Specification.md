@@ -111,9 +111,11 @@ More information on [Google Ads OCI Documentation](https://developers.google.com
 | conversion_action_id             | true     | Resource name of the conversion action associated with this conversion. |
 | conversion_date_time             | true     | The date time at which the conversion occurred. Must be after the click time. The timezone must be specified. The format is "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00". |
 | conversion_value                 | true     | The value of the conversion for the advertiser. |
-| gclid                            | true     | The Google click ID (gclid) associated with this conversion. |
-| gbraid                           | true     | The click identifier for clicks associated with app conversions and originating from iOS devices starting with iOS14. |
-| wbraid                           | true     | The click identifier for clicks associated with web conversions and originating from iOS devices starting with iOS14. |
-| currency_code                    | true     | Currency associated with the conversion value. This is the ISO 4217 3-character currency code. For example: USD, EUR. |
-| conversion_custom_variable_id    | true     | Resource name of the custom variable associated with this conversion. |
-| conversion_custom_variable_value | true     | The value string of this custom variable. The value of the custom variable should not contain private customer data, such as email addresses or phone numbers. |
+| gclid                            | false*     | The Google click ID (gclid) associated with this conversion. |
+| gbraid                           | false*     | The click identifier for clicks associated with app conversions and originating from iOS devices starting with iOS14. |
+| wbraid                           | false*     | The click identifier for clicks associated with web conversions and originating from iOS devices starting with iOS14. |
+| currency_code                    | false  (Defaults to USD) | Currency associated with the conversion value. This is the ISO 4217 3-character currency code. For example: USD, EUR. |
+| conversion_custom_variable_id    | false     | Resource name of the custom variable associated with this conversion. |
+| conversion_custom_variable_value | false     | The value string of this custom variable. The value of the custom variable should not contain private customer data, such as email addresses or phone numbers. |
+
+* *: At least one of `gclid, gbraid or wbraid` must be provided per row.
