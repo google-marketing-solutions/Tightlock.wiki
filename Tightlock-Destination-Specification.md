@@ -11,12 +11,12 @@ Destinations are composed of two different sets of specifications:
 | Name | Type | Description |
 |---|---|---|
 | api_secret | str | An API SECRET generated in the Google Analytics UI. |
-| payload_type | PayloadTypes | GA4 client type. |
+| payload_type | Enum["gtag", "firebase"] | GA4 client type. |
 | measurement_id | str | The measurement ID associated with a stream. Found in the Google Analytics UI. |
 | firebase_app_id | str | The Firebase App ID. The identifier for a Firebase app. Found in the Firebase console. |
-| non_personalized_ads | Optional[bool] | Set to true to indicate these events should not be used for personalized ads. |
-| debug | Optional[bool] | Dry-run (validation mode). |
-| user_properties | Optional[List[_KEY_VALUE_TYPE]] | The user properties for the measurement. |
+| non_personalized_ads | bool | Set to true to indicate these events should not be used for personalized ads. |
+| debug | bool | Dry-run (validation mode). |
+| user_properties | List[objects] | The user properties for the measurement. |
 
 
 ## Data Schema
