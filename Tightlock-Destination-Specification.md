@@ -2,7 +2,7 @@ Destinations are composed of two different sets of specifications:
 
 * **Configuration (or metadata)**: Provided as a JSON config (or through the Destination creation wizard at [1PD Scheduler](https://1pd-scheduler.dev). This set of fields consists of authentication, scope and description information that are used for all data sent through the destination at hand.
 
-* **Data schema**: This is the actual data that is sent through the destination. Each row can have a different value of each one of these columns.
+* **Data schema**: This is the actual data that is sent through the destination. Each row can have a different value of each one of these columns. Example datasets using corresponding schema can be found at the [sample_data folder](https://github.com/google-marketing-solutions/Tightlock/tree/main/sample_data)
 
 # GA4MP
 
