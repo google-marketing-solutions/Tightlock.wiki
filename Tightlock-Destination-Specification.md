@@ -23,8 +23,29 @@ Destinations are composed of two different sets of specifications:
 
 ## Data Schema
 
-| :memo:        | TODO  |
-|---------------|:------|
+More information on [CM360 OCI Documentation](https://developers.google.com/doubleclick-advertisers/guides/conversions_upload)
+
+### Columns
+
+| Column name          | Required  | type | Description |
+| -------------------- | --------- | ---------- | ----------- |
+| floodlightConfigurationId        | true       | str | Floodlight Configuration ID of this conversion.  |
+| floodlightActivityId             | true       | str | Floodlight Activity ID of this conversion. |
+| timestampMicros                  | true       | str | The timestamp of conversion, in Unix epoch micros. |
+| ordinal                          | true       | str | The ordinal of the conversion. Use this field to control how conversions of the same user and day are de-duplicated. This is a required field. |
+| value                            | false      | number | The value of the conversion. |
+| quantity                         | false      | number | The quantity of the conversion. |
+| limitAdTracking                  | false      | boolean | Whether Limit Ad Tracking is enabled. When set to true, the conversion will be used for reporting but not targeting. This will prevent remarketing. |
+| childDirectedTreatment           | false      | boolean | Whether this particular request may come from a user under the age of 13, under COPPA compliance. |
+| nonPersonalizedAd                | false      | boolean | Whether the conversion was for a non personalized ad. |
+| treatmentForUnderage             | false      | boolean | Whether this particular request may come from a user under the age of 16 (may differ by country), under compliance with the European Union's General Data Protection Regulation (GDPR). |
+| encryptedUserId                  | false*     | str | The alphanumeric encrypted user ID. |
+| mobileDeviceId                   | false*     | str | The mobile device ID. |
+| gclid                            | false*     | str | The Google click ID (gclid) associated with this conversion. |
+| dclid                            | false*     | str | The timestamp of conversion, in Unix epoch micros | 
+| matchId                          | false*     | str | The match ID field. A match ID is your own first-party identifier that has been synced with Google using the match ID feature in Floodlight. |
+
+* *: At least one of `gclid, dclid, encryptedUserId, mobileDeviceId or matchId` must be provided per row.
 
 # DV360 Customer Match
 
