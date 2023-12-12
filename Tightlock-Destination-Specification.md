@@ -182,8 +182,23 @@ All other fields will be considered event parameters. For now, we only support t
 
 ## Data Schema
 
-| :memo:        | TODO  |
-|---------------|:------|
+More information on [Google Ads EC For Leads Documentation](https://developers.google.com/google-ads/api/docs/conversions/enhanced-conversions/leads)
+
+
+| Column name          | Required  | type | Description |
+| -------------------- | --------- | ---------- | ----------- |
+| customer_id | true | str | The ID of the customer performing the upload. |
+| conversion_action_id | true | str | Resource id of the conversion action associated with this conversion. |
+| conversion_date_time | true | str | The date time at which the conversion occurred. Must be after the click time. The timezone must be specified. The format is "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00". |
+| conversion_value | true | number | The value of the conversion for the advertiser. |
+| email | false | str | Raw email (this is hashed before Tightlock sends the request). Ignored if hashed_email is provided.  |
+| phone_number | false | str | Raw phone_number (this is hashed before Tightlock sends the request). Ignored if hashed_phone_number is provided.  |
+| hashed_email | false | str | Hashed email address using SHA-256 hash function after normalization.  |
+| hashed_phone_number | false | str | Hashed phone number using SHA-256 hash function after normalization (E164 standard).  |
+| order_id | false | str | The order ID associated with the conversion. An order id can only be used for one conversion per conversion action. |
+| currency_code | false (Defaults to USD) | str | Currency associated with the conversion value. This is the ISO 4217 3-character currency code. For example: USD, EUR. |
+| conversion_custom_variable_id | false | str | Resource name of the custom variable associated with this conversion.  |
+| conversion_custom_variable_value | false | str | The value string of this custom variable. The value of the custom variable should not contain private customer data, such as email addresses or phone numbers. |
 
 # Google Ads EC for Web
 
