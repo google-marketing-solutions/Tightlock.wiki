@@ -13,7 +13,7 @@ Destinations are composed of two different sets of specifications:
 | profile_id | str | A Campaign Manager Profile ID. |
 | encryptionEntityType | str | The encryption entity type. |
 | encryptionEntityId | str | The encryption entity ID. |
-| encryptionSource | str | Whether the encrypted cookie was received from ad serving or from Data Transfer. |
+| encryptionEntitySource | str | Whether the encrypted cookie was received from ad serving or from Data Transfer. |
 | kind | str | Identifies what kind of resource this is. |
 | access_token | str | A Campaign Manager 360 access token. |
 | refresh_token | str | A Campaign Manager 360 API refresh token. |
