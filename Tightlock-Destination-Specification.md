@@ -299,8 +299,16 @@ More information on [EC For Web Documentation](https://developers.google.com/goo
 
 ## Data Schema
 
-| :memo:        | TODO  |
-|---------------|:------|
+| Column name          | Required  | type | Description |
+| -------------------- | --------- | ---------- | ----------- |
+| customer_id | true | str | The ID of the customer performing the upload. |
+| conversion_action_id | true | str | Resource id of the conversion action associated with this conversion. |
+| adjustment_date_time | true | str | The date time at which the adjustment occurred. Must be after the click time. The timezone must be specified. The format is "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00". |
+| adjusted_value | true | number | The restated conversion value. This is the value of the conversion after restatement. For example, to change the value of a conversion from 100 to 70, an adjusted value of 70 should be reported. |
+| gclid | false | str | Google click ID (gclid) associated with the original conversion for this adjustment. Must be accompanied by `conversion_date_time`. |
+| conversion_date_time | false | str | The date time at which the original conversion for this adjustment occurred. The timezone must be specified. The format is "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00". Must be accompanied by `gclid`. |
+| currency_code                    | false  (Defaults to USD) | Currency associated with the conversion value. This is the ISO 4217 3-character currency code. For example: USD, EUR. |
+| order_id | false | str | The order ID associated with the conversion. An order id can only be used for one conversion per conversion action.
 
 # Google Ads OCI
 
