@@ -63,6 +63,8 @@ More information on [CM360 OCI Documentation](https://developers.google.com/doub
 
 ## Data Schema
 
+More information on [CM360 Customer Match Documentation](https://developers.google.com/display-video/api/guides/audiences/upload-customer-match)
+
 | Column name          | Required  | type | Description |
 | -------------------- | --------- | ---------- | ----------- |
 | email                | false     | string     | Unhashed email of the member. Remove all whitespace and make sure the string is all lowercase. |
@@ -177,8 +179,20 @@ All other fields will be considered event parameters. For now, we only support t
 
 ## Data Schema
 
-| :memo:        | TODO  |
-|---------------|:------|
+More information on [Google Ads Customer Match Documentation](https://developers.google.com/google-ads/api/docs/remarketing/audience-segments/customer-match/get-started)
+
+| Column name          | Required  | type | Description |
+| -------------------- | --------- | ---------- | ----------- |
+| email                | false     | string     | Unhashed email of the member. Remove all whitespace and make sure the string is all lowercase. |
+| phone_number         | false     | string     | Unhashed phone number of the member. All phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code. |
+| first_name           | false     | string     | Unhashed first name of the member. Remove all whitespace and make sure the string is all lowercase. |
+| last_name            | false     | string     | Unhashed last name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| zip_code             | false     | string     | Unhashed zip code of the member. |
+| country_code         | false     | string     | Unhashed country code of the member. |
+
+*  *: At least one identifier is needed. 
+* **: If one of the `address` fields is provided, all of them need to be provided. More details [here](https://developers.google.com/google-ads/api/docs/remarketing/audience-segments/customer-match/get-started#upload_user_contact_information).  
+
 
 # Google Ads EC for Leads
 
