@@ -63,7 +63,7 @@ More information on [CM360 OCI Documentation](https://developers.google.com/doub
 
 ## Data Schema
 
-More information on [CM360 Customer Match Documentation](https://developers.google.com/display-video/api/guides/audiences/upload-customer-match)
+More information on [DV360 Customer Match Documentation](https://developers.google.com/display-video/api/guides/audiences/upload-customer-match)
 
 ### Contact Info fields
 
