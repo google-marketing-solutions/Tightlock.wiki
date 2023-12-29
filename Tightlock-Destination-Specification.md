@@ -65,8 +65,22 @@ More information on [CM360 OCI Documentation](https://developers.google.com/doub
 
 ## Data Schema
 
-| :memo:        | TODO  |
-|---------------|:------|
+| Column name          | Required  | type | Description |
+| -------------------- | --------- | ---------- | ----------- |
+| email                | false     | string     | Unhashed email of the member. Remove all whitespace and make sure the string is all lowercase. |
+| hashed_email         | false     | string     | Hashed email of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| phone_number         | false     | string     | Unhashed phone number of the member. All phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code. |
+| hashed_phone_number  | false     | string     | Hashed phone number of the member. Before hashing, all phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code.|
+| first_name           | false     | string     | Unhashed first name of the member. Remove all whitespace and make sure the string is all lowercase. |
+| hashed_first_name    | false     | string     | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| last_name            | false     | string     | Unhashed last name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| hashed_last_name     | false     | string     | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| zip_code             | false     | string     | Unhashed zip code of the member. |
+| country_code         | false     | string     | Unhashed country code of the member. |
+
+*   *: When the hashed version of an identifier is present, it's unhashed version is ignored
+*  **: At least one identifier is needed. 
+* ***: If one of the `address` fields is provided, all of them need to be provided. More details [here](https://developers.google.com/display-video/api/reference/rest/v3/firstAndThirdPartyAudiences#contactinfo).  
 
 
 # GA4MP
