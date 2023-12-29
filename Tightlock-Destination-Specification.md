@@ -69,16 +69,16 @@ More information on [DV360 Customer Match Documentation](https://developers.goog
 
 | Column name          | Required  | type | Description |
 | -------------------- | --------- | ---------- | ----------- |
-| email                | false     | string     | Unhashed email of the member. Remove all whitespace and make sure the string is all lowercase. |
-| hashed_email         | false     | string     | Hashed email of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
-| phone_number         | false     | string     | Unhashed phone number of the member. All phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code. |
-| hashed_phone_number  | false     | string     | Hashed phone number of the member. Before hashing, all phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code.|
-| first_name           | false     | string     | Unhashed first name of the member. Remove all whitespace and make sure the string is all lowercase. |
-| hashed_first_name    | false     | string     | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
-| last_name            | false     | string     | Unhashed last name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
-| hashed_last_name     | false     | string     | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
-| zip_code             | false     | string     | Unhashed zip code of the member. |
-| country_code         | false     | string     | Unhashed country code of the member. |
+| email                | false     | str        | Unhashed email of the member. Remove all whitespace and make sure the string is all lowercase. |
+| hashed_email         | false     | str        | Hashed email of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| phone_number         | false     | str        | Unhashed phone number of the member. All phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code. |
+| hashed_phone_number  | false     | str        | Hashed phone number of the member. Before hashing, all phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code.|
+| first_name           | false     | str        | Unhashed first name of the member. Remove all whitespace and make sure the string is all lowercase. |
+| hashed_first_name    | false     | str        | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| last_name            | false     | str        | Unhashed last name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| hashed_last_name     | false     | str        | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| zip_code             | false     | str        | Unhashed zip code of the member. |
+| country_code         | false     | str        | Unhashed country code of the member. |
 
 *   *: When the hashed version of an identifier is present, it's unhashed version is ignored
 *  **: At least one identifier is needed. 
@@ -87,14 +87,14 @@ More information on [DV360 Customer Match Documentation](https://developers.goog
 ### Device Id Fields
 | Column name          | Required  | type | Description |
 | -------------------- | --------- | ---------- | ----------- |
-| mobile_device_id     | true      | String | Mobile device id of the member. |
+| mobile_device_id     | true      | str        | Mobile device id of the member. |
 
 ### Consent Fields
 
 | Column name                | Required  | type       | Description |
 | --------------------       | --------- | ---------- | ----------- |
-| ad_user_data_consent       | false     | string     | Represents consent for ad user data. Should be one of 'GRANTED' or 'DENIED'. |
-| ad_personalization_consent | false     | string     | Represents consent for ad personalization. Should be one of 'GRANTED' or 'DENIED'. |
+| ad_user_data_consent       | false     | str        | Represents consent for ad user data. Should be one of 'GRANTED' or 'DENIED'. |
+| ad_personalization_consent | false     | str        | Represents consent for ad personalization. Should be one of 'GRANTED' or 'DENIED'. |
 
 
 # GA4MP
@@ -197,12 +197,12 @@ More information on [Google Ads Customer Match Documentation](https://developers
 
 | Column name          | Required  | type | Description |
 | -------------------- | --------- | ---------- | ----------- |
-| email                | false     | string     | Unhashed email of the member. Remove all whitespace and make sure the string is all lowercase. |
-| phone_number         | false     | string     | Unhashed phone number of the member. All phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code. |
-| first_name           | false     | string     | Unhashed first name of the member. Remove all whitespace and make sure the string is all lowercase. |
-| last_name            | false     | string     | Unhashed last name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
-| zip_code             | false     | string     | Unhashed zip code of the member. |
-| country_code         | false     | string     | Unhashed country code of the member. |
+| email                | false     | str        | Unhashed email of the member. Remove all whitespace and make sure the string is all lowercase. |
+| phone_number         | false     | str        | Unhashed phone number of the member. All phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code. |
+| first_name           | false     | str        | Unhashed first name of the member. Remove all whitespace and make sure the string is all lowercase. |
+| last_name            | false     | str        | Unhashed last name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| zip_code             | false     | str        | Unhashed zip code of the member. |
+| country_code         | false     | str        | Unhashed country code of the member. |
 
 *  *: At least one identifier is needed. 
 * **: If one of the `address` fields is provided, all of them need to be provided. More details [here](https://developers.google.com/google-ads/api/docs/remarketing/audience-segments/customer-match/get-started#upload_user_contact_information).  
@@ -211,8 +211,8 @@ More information on [Google Ads Customer Match Documentation](https://developers
 
 | Column name                | Required  | type       | Description |
 | --------------------       | --------- | ---------- | ----------- |
-| ad_user_data_consent       | false     | string     | Represents consent for ad user data. Should be one of 'GRANTED' or 'DENIED'. |
-| ad_personalization_consent | false     | string     | Represents consent for ad personalization. Should be one of 'GRANTED' or 'DENIED'. |
+| ad_user_data_consent       | false     | str        | Represents consent for ad user data. Should be one of 'GRANTED' or 'DENIED'. |
+| ad_personalization_consent | false     | str        | Represents consent for ad personalization. Should be one of 'GRANTED' or 'DENIED'. |
 
 # Google Ads EC for Leads
 
@@ -264,16 +264,22 @@ More information on [EC For Web Documentation](https://developers.google.com/goo
 
 | Column name          | Required  | type | Description |
 | -------------------- | --------- | ---------- | ----------- |
-| email                | false     | string     | Unhashed email of the member. Remove all whitespace and make sure the string is all lowercase. |
-| hashed_email         | false     | string     | Hashed email of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
-| phone_number         | false     | string     | Unhashed phone number of the member. All phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code. |
-| hashed_phone_number  | false     | string     | Hashed phone number of the member. Before hashing, all phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code.|
-| first_name           | false     | string     | Unhashed first name of the member. Remove all whitespace and make sure the string is all lowercase. |
-| hashed_first_name    | false     | string     | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
-| last_name            | false     | string     | Unhashed last name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
-| hashed_last_name     | false     | string     | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
-| zip_code             | false     | string     | Unhashed zip code of the member. |
-| country_code         | false     | string     | Unhashed country code of the member. |
+| customer_id          | true      | str        | The ID of the customer performing the upload. |
+| conversion_action_id | true      | str        | Resource id of the conversion action associated with this conversion. |
+| order_id             | true      | str        | The order ID associated with the conversion. An order id can only be used for one conversion per conversion action. |
+| gclid | false | str | Google click ID (gclid) associated with the original conversion for this adjustment. Must be accompanied by `conversion_date_time`. |
+| conversion_date_time | false | str | The date time at which the original conversion for this adjustment occurred. The timezone must be specified. The format is "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00". Must be accompanied by `gclid`. |
+| user_agent | false | str | The user agent to enhance the original conversion. This can be found in your user's HTTP request header when they convert on your web page. |
+| email                | false     | str     | Unhashed email of the member. Remove all whitespace and make sure the string is all lowercase. |
+| hashed_email         | false     | str     | Hashed email of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| phone_number         | false     | str     | Unhashed phone number of the member. All phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code. |
+| hashed_phone_number  | false     | str     | Hashed phone number of the member. Before hashing, all phone numbers must be formatted using the (E.164)[https://en.wikipedia.org/wiki/E.164] format and include the country calling code.|
+| first_name           | false     | str     | Unhashed first name of the member. Remove all whitespace and make sure the string is all lowercase. |
+| hashed_first_name    | false     | str     | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| last_name            | false     | str     | Unhashed last name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| hashed_last_name     | false     | str     | Hashed first name of the member. Before hashing, remove all whitespace and make sure the string is all lowercase. |
+| zip_code             | false     | str     | Unhashed zip code of the member. |
+| country_code         | false     | str     | Unhashed country code of the member. |
 
 *   *: When the hashed version of an identifier is present, it's unhashed version is ignored
 *  **: At least one identifier is needed. 
@@ -332,6 +338,6 @@ More information on [Google Ads OCI Documentation](https://developers.google.com
 
 | Column name                | Required  | type       | Description |
 | --------------------       | --------- | ---------- | ----------- |
-| ad_user_data_consent       | false     | string     | Represents consent for ad user data. Should be one of 'GRANTED' or 'DENIED'. |
-| ad_personalization_consent | false     | string     | Represents consent for ad personalization. Should be one of 'GRANTED' or 'DENIED'. |
+| ad_user_data_consent       | false     | str        | Represents consent for ad user data. Should be one of 'GRANTED' or 'DENIED'. |
+| ad_personalization_consent | false     | str        | Represents consent for ad personalization. Should be one of 'GRANTED' or 'DENIED'. |
 
