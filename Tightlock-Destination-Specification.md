@@ -25,8 +25,6 @@ Destinations are composed of two different sets of specifications:
 
 More information on [CM360 OCI Documentation](https://developers.google.com/doubleclick-advertisers/guides/conversions_upload)
 
-### Columns
-
 | Column name          | Required  | type | Description |
 | -------------------- | --------- | ---------- | ----------- |
 | floodlightConfigurationId        | true       | str | Floodlight Configuration ID of this conversion.  |
@@ -264,8 +262,6 @@ More information on [Google Ads EC For Leads Documentation](https://developers.g
 
 
 More information on [Google Ads OCI Documentation](https://developers.google.com/google-ads/api/docs/conversions/upload-clicks)
-
-### Columns
 
 | Column name          | Required | Description |
 | -------------------- | -------- | ----------- |
