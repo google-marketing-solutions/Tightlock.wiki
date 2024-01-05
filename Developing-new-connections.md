@@ -5,7 +5,7 @@
 `docker-compose`: Follow the [instructions](https://github.com/docker/compose#where-to-get-docker-compose) to install it.
 
 ## Run Application
-`./run_tighlock.sh` - Initialization script.  When run for the first time, it will prompt the user for an API Key and store it in a local `.env` file along with other variables.
+`./run_tightlock.sh` - Initialization script.  When run for the first time, it will prompt the user for an API Key and store it in a local `.env` file along with other variables.
 
 For normal developer workflow, should be run without options both when running for the first time or subsequent usage.
 
@@ -37,6 +37,16 @@ When making changes to the underlying Postgres DB in the API context:
 - `localhost:8080`: Airflow Webserver UI (user `airflow` and pwd `airflow` in dev) - for troubleshooting connections (triggering, logs etc)
 - `localhost:8047`: Drill web UI - for troubleshooting queries to `local_files` source
 
+## Common initialization errors
+
+If you see an error related to "password authentication", it is probably a problem with Postgres initialization script. You can run the following commands in order to fix it and restart Tightlock:
+
+```
+chmod 755 postgres_init.sh
+docker-compose down -v 
+run_tightlock.sh
+```
+
 # Connections development
 
 ## Basic steps for developing a new connection
@@ -54,7 +64,6 @@ The following snippet is a minimal example of a configuration you can use for te
   "value": {
     "sources": {
       "new_conn_source": {
-        "name": "new_conn_source",
         "location": "new_conn_sample.csvh",
         "type": "local_file"
       }
@@ -73,7 +82,6 @@ The following snippet is a minimal example of a configuration you can use for te
     ],
     "destinations": {
       "new_conn_destination": {
-        "name": "new_conn_destination",
         "type": "NEW_CONN",
         "custom_field_1": "abc",
         "custom_field_2": 42,
